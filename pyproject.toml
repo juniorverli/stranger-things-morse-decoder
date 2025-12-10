@@ -1,0 +1,18 @@
+[project]
+name = "morsecode-strangerthings"
+version = "0.1.0"
+description = "This project was created to detect and decode the morse code message hidden in one of the Stranger Things Season 4 trailers."
+authors = [
+    {name = "Dionei Junior"}
+]
+readme = "README.md"
+requires-python = "==3.9.12"
+dependencies = [
+    "opencv-python==4.5.5.64",
+    "cvzone==1.5.3",
+    "numpy==1.22.3",
+]
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

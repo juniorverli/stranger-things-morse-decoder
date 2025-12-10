@@ -1,17 +1,82 @@
-# Data Science
+# Morse Code Decoder - Stranger Things Trailer
 
-Nessa seção você encontra os <i>notebooks</i> e <i>scripts</i> dos meus projetos na área de Data Science, Machine Learning e Deep Learning
+This project was created to detect and decode the morse code message hidden in one of the Stranger Things Season 4 trailers. The Python script uses **computer vision** techniques to analyze the **Netflix logo**, detecting when it disappears and reappears to decode the morse pattern.
 
-## Projetos
+<p align="left">
+  <img src="https://github.com/juniorverli/machinelearning/blob/main/assets/morseCode_StrangerThingsTrailer.gif" width="601" height="342">
+</p>
 
-## Projetos
+## Features
 
-Lista de projetos em Jupyter Notebook (Python):
+- Real-time Netflix logo detection using OpenCV
+- Morse code pattern recognition from blinking logo
 
-- [Previsão de Vendas Através da Análise de Séries Temporais](https://github.com/juniorverli/data-science/blob/main/Previs%C3%A3o_de_Vendas_Atrav%C3%A9s_da_An%C3%A1lise_de_S%C3%A9ries_Temporais.ipynb)
+## Technologies
 
+- **OpenCV** - Computer vision and image processing
+- **NumPy** - Numerical computing
+- **CVZone** - Computer vision utilities
+- **Poetry** - Dependency management
 
-Lista de projetos feitos no VSCode (Python):
+## Installation
 
-- [Decifrando código morse do trailer de Stranger Things](https://github.com/juniorverli/data-science/tree/main/morseCode_StrangerThings)
+This project uses Poetry for dependency management. Make sure you have Python 3.9+ installed.
 
+1. Clone the repository:
+```bash
+git clone https://github.com/juniorverli/stranger-things-morse-decoder
+cd morseCode_StrangerThingsTrailer
+```
+
+2. Install Poetry (if not already installed):
+```bash
+curl -sSL https://install.python-poetry.org | python3 -
+```
+
+3. Install dependencies:
+```bash
+poetry install
+```
+
+4. Activate the virtual environment:
+```bash
+poetry shell
+```
+
+## Usage
+
+### 1. Run the Decoder
+
+Execute the morse code decoder:
+```bash
+poetry run python main.py
+```
+
+**Controls:**
+- **Q**: Quit decoder
+
+The decoded message will be displayed in real-time and printed to console when complete.
+
+## How It Works
+
+1. **Frame Processing**: Each video frame is converted to grayscale, blurred, and thresholded to isolate the logo
+2. **Logo Detection**: Monitors pixel count in defined regions to detect logo presence
+3. **Pattern Analysis**: Tracks logo absence duration to distinguish dots (short) from dashes (long)
+4. **Morse Decoding**: Converts detected patterns into morse code and translates to text
+
+## Demo
+
+[![Watch the demo](http://img.youtube.com/vi/HtsE81AixrQ/0.jpg)](https://www.youtube.com/watch?v=HtsE81AixrQ)
+
+## Requirements
+
+- Python 3.9+
+- Poetry
+
+## License
+
+This project is for educational purposes only.
+
+## Acknowledgments
+
+Inspired by the hidden morse code message in Stranger Things Season 4 trailer.
