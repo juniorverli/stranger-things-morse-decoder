@@ -9,7 +9,7 @@ def test_decode_sos():
 
 
 def test_decode_word_separator_becomes_space():
-    assert morse_code.from_morse(".../---/.../¦/-.-./---/-..") == "sos code"
+    assert morse_code.from_morse(".../---/.../¦/-.-./---/-../.") == "sos code"
 
 
 def test_decode_digits_and_punctuation():
