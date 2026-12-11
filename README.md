@@ -3,7 +3,7 @@
 This project was created to detect and decode the morse code message hidden in one of the Stranger Things Season 4 trailers. The Python script uses **computer vision** techniques to analyze the **Netflix logo**, detecting when it disappears and reappears to decode the morse pattern.
 
 <p align="left">
-  <img src="https://github.com/juniorverli/machinelearning/blob/main/assets/morseCode_StrangerThingsTrailer.gif" width="601" height="342">
+  <img src="assets/morseCode_StrangerThingsTrailer.gif" width="601" height="342">
 </p>
 
 ## Features
@@ -16,31 +16,26 @@ This project was created to detect and decode the morse code message hidden in o
 - **OpenCV** - Computer vision and image processing
 - **NumPy** - Numerical computing
 - **CVZone** - Computer vision utilities
-- **Poetry** - Dependency management
+- **uv** - Dependency management
 
 ## Installation
 
-This project uses Poetry for dependency management. Make sure you have Python 3.9+ installed.
+This project uses [uv](https://docs.astral.sh/uv/) for dependency management. The dependencies are pinned to Python 3.9.12, which uv downloads automatically if it is not already installed.
 
-1. Clone the repository:
+1. Install uv (if not already installed):
 ```bash
-git clone https://github.com/juniorverli/stranger-things-morse-decoder
-cd morseCode_StrangerThingsTrailer
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-2. Install Poetry (if not already installed):
+2. Clone the repository:
 ```bash
-curl -sSL https://install.python-poetry.org | python3 -
+git clone https://github.com/juniorverli/stranger-things-morse-decoder
+cd stranger-things-morse-decoder
 ```
 
 3. Install dependencies:
 ```bash
-poetry install
-```
-
-4. Activate the virtual environment:
-```bash
-poetry shell
+uv sync
 ```
 
 ## Usage
@@ -49,7 +44,7 @@ poetry shell
 
 Execute the morse code decoder:
 ```bash
-poetry run python main.py
+uv run python main.py
 ```
 
 **Controls:**
@@ -70,8 +65,8 @@ The decoded message will be displayed in real-time and printed to console when c
 
 ## Requirements
 
-- Python 3.9+
-- Poetry
+- Python 3.9.12 (managed by uv)
+- uv
 
 ## License
 
