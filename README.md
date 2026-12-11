@@ -52,6 +52,35 @@ uv run python main.py
 
 The decoded message will be displayed in real-time and printed to console when complete.
 
+### 2. Headless mode
+
+Pass `--headless` to run without opening an OpenCV window. The video is processed as fast as possible, and the Morse code and the decoded message are printed to stdout when it ends:
+```bash
+uv run python main.py --headless
+```
+
+Without the flag, the decoder behaves as before and shows the live window.
+
+### 3. Run in Docker
+
+A container cannot show an OpenCV window, so the image runs the decoder in headless mode on `assets/StrangerThings4.mp4`:
+```bash
+docker build -t morse-decoder .
+docker run --rm morse-decoder
+```
+
+The image installs Python 3.9.12 and the locked dependencies with `uv sync --locked`, plus the system libraries that `opencv-python` needs (`libgl1`, `libglib2.0-0`). The README GIF and still image are excluded by `.dockerignore`.
+
+## Tests
+
+The tests use [pytest](https://docs.pytest.org/), installed with the `dev` dependency group:
+```bash
+uv sync --locked
+uv run pytest
+```
+
+They cover the Morse encoder/decoder, the frame-to-Morse state machine (using synthetic pixel counts), and a full headless run on the sample video. The headless test takes about ten seconds. The same command runs in GitHub Actions on every push and pull request.
+
 ## How It Works
 
 1. **Frame Processing**: Each video frame is converted to grayscale, blurred, and thresholded to isolate the logo

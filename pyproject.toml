@@ -12,3 +12,12 @@ dependencies = [
     "cvzone==1.5.3",
     "numpy==1.22.3",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
