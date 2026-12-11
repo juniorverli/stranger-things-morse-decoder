@@ -3,8 +3,8 @@ import sys
 import cv2
 import pytest
 
-import morse_code
 import main as decoder_main
+import morse_code
 from main import DetectionConfig, MorseCodeDecoder
 
 PRESENT = 5000  # above the pixel threshold: logo visible

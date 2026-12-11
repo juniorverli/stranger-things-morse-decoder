@@ -1,2 +1,19 @@
-.venv
-__pycache__
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Build output
+dist/
+build/
+*.egg-info/
+
+# Local secrets and logs
+.env
+*.log

@@ -1,4 +1,4 @@
-FROM debian:bookworm-slim
+FROM python:3.14-slim-bookworm
 
 COPY --from=ghcr.io/astral-sh/uv:0.13.14 /uv /usr/local/bin/uv
 
@@ -8,15 +8,16 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 ENV UV_LINK_MODE=copy \
-    UV_PYTHON_INSTALL_DIR=/opt/python \
+    UV_PYTHON_DOWNLOADS=never \
     UV_PROJECT_ENVIRONMENT=/opt/venv \
     PATH="/opt/venv/bin:$PATH"
 
 WORKDIR /app
 
-# uv downloads Python 3.9.12 (pinned in .python-version) and installs the locked dependencies
+# The base image provides the Python 3.14 interpreter that .python-version pins.
+# UV_PYTHON_DOWNLOADS=never makes uv use that interpreter instead of downloading one.
 COPY pyproject.toml uv.lock .python-version ./
-RUN uv sync --locked --no-install-project
+RUN uv sync --locked --no-dev --no-install-project
 
 COPY main.py morse_code.py NetflixLogoPos.json ./
 COPY assets/StrangerThings4.mp4 assets/
