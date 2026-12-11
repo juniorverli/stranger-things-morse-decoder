@@ -1,0 +1,8 @@
+.git
+.venv
+__pycache__
+*.pyc
+
+# Only the video is needed at runtime; the README GIF and still are not
+assets/*
+!assets/StrangerThings4.mp4

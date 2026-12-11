@@ -3,6 +3,7 @@ Morse Code Decoder for Stranger Things Netflix Logo
 Detects and decodes morse code from Netflix logo blinking patterns
 """
 
+import argparse
 from dataclasses import dataclass
 from pathlib import Path
 import cv2
@@ -156,7 +157,15 @@ def annotate_frame(frame: np.ndarray, morse_char: str, pixel_count: int, message
                 cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
 
 
+def parse_args():
+    parser = argparse.ArgumentParser(description="Decode the Morse code in the Stranger Things trailer.")
+    parser.add_argument("--headless", action="store_true",
+                        help="do not open a window; print the decoded message to stdout when done")
+    return parser.parse_args()
+
+
 def main():
+    args = parse_args()
     config = DetectionConfig()
     detector = NetflixLogoDetector('NetflixLogoPos.json', config)
     decoder = MorseCodeDecoder(config)
@@ -166,7 +175,8 @@ def main():
         raise IOError("Cannot open video file")
     
     print("\nStarting Morse Code Decoder...")
-    print("Press 'Q' to quit\n")
+    if not args.headless:
+        print("Press 'Q' to quit\n")
     
     while True:
         if cap.get(cv2.CAP_PROP_POS_FRAMES) == cap.get(cv2.CAP_PROP_FRAME_COUNT):
@@ -182,6 +192,9 @@ def main():
         if not decoder.process_frame(pixel_count):
             break
         
+        if args.headless:
+            continue
+        
         if pixel_count >= config.pixel_threshold:
             annotate_frame(frame, decoder.state.morse_char, 
                           pixel_count, decoder.get_message())
@@ -192,7 +205,8 @@ def main():
             break
     
     cap.release()
-    cv2.destroyAllWindows()
+    if not args.headless:
+        cv2.destroyAllWindows()
     
     print(f"\nMorse Code: {decoder.state.total_morse}")
     print(f"Decoded Message: {decoder.get_message()}\n")
