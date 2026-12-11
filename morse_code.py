@@ -3,8 +3,8 @@ Morse Code Translator Module
 Provides bidirectional translation between text and Morse code
 """
 
-from typing import Dict
 from enum import Enum
+from typing import ClassVar
 
 
 class MorseSymbol(Enum):
@@ -16,7 +16,7 @@ class MorseSymbol(Enum):
 
 class MorseCodec:
     
-    ALPHABET_TO_MORSE: Dict[str, str] = {
+    ALPHABET_TO_MORSE: ClassVar[dict[str, str]] = {
         'a': ".-", 'b': "-...", 'c': "-.-.", 'd': "-..", 'e': ".",
         'f': "..-.", 'g': "--.", 'h': "....", 'i': "..", 'j': ".---",
         'k': "-.-", 'l': ".-..", 'm': "--", 'n': "-.", 'o': "---",
@@ -36,7 +36,7 @@ class MorseCodec:
         ' ': MorseSymbol.WORD_SEPARATOR.value
     }
     
-    MORSE_TO_ALPHABET: Dict[str, str] = {
+    MORSE_TO_ALPHABET: ClassVar[dict[str, str]] = {
         morse: char for char, morse in ALPHABET_TO_MORSE.items()
     }
     

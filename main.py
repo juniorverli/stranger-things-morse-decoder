@@ -4,13 +4,16 @@ Detects and decodes morse code from Netflix logo blinking patterns
 """
 
 import argparse
+import json
 from dataclasses import dataclass
 from pathlib import Path
+
 import cv2
-import json
 import cvzone
 import numpy as np
+
 import morse_code
+
 
 @dataclass
 class MorseState:
@@ -172,7 +175,7 @@ def main():
     
     cap = cv2.VideoCapture('assets/StrangerThings4.mp4')
     if not cap.isOpened():
-        raise IOError("Cannot open video file")
+        raise OSError("Cannot open video file")
     
     print("\nStarting Morse Code Decoder...")
     if not args.headless:

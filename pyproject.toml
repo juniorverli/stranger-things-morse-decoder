@@ -1,23 +1,28 @@
 [project]
-name = "morsecode-strangerthings"
+name = "stranger-things-morse-decoder"
 version = "0.1.0"
-description = "This project was created to detect and decode the morse code message hidden in one of the Stranger Things Season 4 trailers."
+description = "Detects and decodes the Morse code hidden in a Stranger Things Season 4 trailer with OpenCV."
 authors = [
     {name = "Dionei Junior"}
 ]
+license = "MIT"
 readme = "README.md"
-requires-python = "==3.9.12"
+requires-python = ">=3.14,<3.15"
 dependencies = [
-    "opencv-python==4.5.5.64",
-    "cvzone==1.5.3",
-    "numpy==1.22.3",
+    "opencv-python==4.14.0.94",
+    "cvzone==2.0.0",
+    "numpy==2.5.5",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=8.4.2",
+    "ruff>=0.17.7",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py314"
