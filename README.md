@@ -90,6 +90,16 @@ CI runs on every push and pull request: a lockfile check and ruff, the pytest su
 
 [![Watch the demo](http://img.youtube.com/vi/HtsE81AixrQ/0.jpg)](https://www.youtube.com/watch?v=HtsE81AixrQ)
 
+## Third-party assets
+
+The files below are excerpts of a Stranger Things trailer. They are included only as sample input, to demonstrate and test the decoder:
+
+- `assets/StrangerThings4.mp4`: the sample video the decoder reads.
+- `assets/morseCode_StrangerThingsTrailer.gif`: the animated GIF shown at the top of this README.
+- `assets/StrangerThings_Moment.jpg`: a still image from the trailer.
+
+Stranger Things and the footage belong to Netflix. These files are not covered by this repository's MIT license. This project is not affiliated with or endorsed by Netflix.
+
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The MIT license covers the code and documentation only, not the third-party files listed in [Third-party assets](#third-party-assets).
